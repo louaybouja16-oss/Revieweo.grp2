@@ -1,0 +1,183 @@
+/* ============================================================
+   Revieweo - Thème "Gaming Néon" clair (blanc, violet + cyan)
+   Les couleurs principales sont dans les variables ci-dessous :
+   change-les ici pour modifier tout le site d'un coup.
+   ============================================================ */
+
+:root {
+    --rv-bg:        #f5f3ff;   /* fond de la page (blanc légèrement violet) */
+    --rv-surface:   #ffffff;   /* fond des cartes */
+    --rv-surface-2: #f1f0fb;   /* champs, survol */
+    --rv-border:    #e2def5;   /* bordures */
+    --rv-text:      #1e1b3a;   /* texte principal */
+    --rv-muted:     #6b6890;   /* texte secondaire */
+    --rv-title:     #15122e;   /* titres */
+    --rv-violet:    #7c3aed;   /* couleur principale */
+    --rv-cyan:      #0891b2;   /* couleur d'accent (notes, boutons) */
+    --rv-pink:      #f43f5e;   /* likes / suppression */
+
+    /* On remplace la couleur "warning" (jaune) de Bootstrap par le cyan */
+    --bs-warning: var(--rv-cyan);
+    --bs-warning-rgb: 8, 145, 178;
+    --bs-body-bg: var(--rv-bg);
+    --bs-body-color: var(--rv-text);
+    --bs-secondary-color: var(--rv-muted);
+    --bs-border-color: var(--rv-border);
+}
+
+/* ---------- Page ---------- */
+body {
+    background:
+        radial-gradient(circle at 15% 0%, rgba(124, 58, 237, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 10%, rgba(8, 145, 178, 0.10), transparent 40%),
+        var(--rv-bg) !important;
+    background-attachment: fixed !important;
+    color: var(--rv-text);
+    font-family: 'Poppins', 'Segoe UI', Tahoma, sans-serif;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, .navbar-brand {
+    font-family: 'Orbitron', 'Poppins', sans-serif;
+    letter-spacing: 0.5px;
+}
+
+/* Les classes Bootstrap "claires" deviennent sombres */
+.bg-white, .bg-light, .card, .card-header, .card-footer, .table-light {
+    background-color: var(--rv-surface) !important;
+    color: var(--rv-text) !important;
+}
+.text-dark  { color: var(--rv-text) !important; }
+.text-muted { color: var(--rv-muted) !important; }
+.border, .border-top { border-color: var(--rv-border) !important; }
+hr { border-color: var(--rv-border); }
+
+/* ---------- Barre de navigation ---------- */
+.navbar {
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rv-border);
+    box-shadow: 0 2px 20px rgba(124, 58, 237, 0.12);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.navbar-brand {
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--rv-violet), var(--rv-cyan));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    font-size: 1.5rem;
+}
+
+/* ---------- Cartes des critiques ---------- */
+.card {
+    border: 1px solid var(--rv-border) !important;
+    border-top: 3px solid var(--rv-violet) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 14px rgba(30, 27, 58, 0.06);
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--rv-cyan) !important;
+    box-shadow: 0 12px 30px rgba(124, 58, 237, 0.18), 0 0 0 1px rgba(8, 145, 178, 0.35);
+}
+.card-title, article h1 { color: var(--rv-title) !important; }
+
+article.bg-white {
+    border: 1px solid var(--rv-border);
+    border-top: 4px solid var(--rv-violet) !important;
+    border-radius: 16px !important;
+}
+
+/* ---------- Badges ---------- */
+.badge.bg-warning {
+    background: linear-gradient(135deg, var(--rv-cyan), var(--rv-violet)) !important;
+    color: #fff !important;
+    box-shadow: 0 2px 8px rgba(124, 58, 237, 0.3);
+}
+.badge.bg-light {
+    background-color: rgba(124, 58, 237, 0.08) !important;
+    color: var(--rv-violet) !important;
+    border-color: rgba(124, 58, 237, 0.3) !important;
+}
+.badge.bg-white { background-color: var(--rv-surface-2) !important; }
+
+/* ---------- Boutons ---------- */
+.btn-warning {
+    background: linear-gradient(135deg, var(--rv-violet), var(--rv-cyan));
+    border: none;
+    color: #fff !important;
+}
+.btn-warning:hover { filter: brightness(1.1); box-shadow: 0 4px 15px rgba(124, 58, 237, 0.35); }
+
+.btn-outline-warning {
+    color: var(--rv-cyan);
+    border-color: var(--rv-cyan);
+}
+.btn-outline-warning:hover {
+    background-color: var(--rv-cyan);
+    color: #fff;
+}
+
+.btn-dark {
+    background-color: var(--rv-violet);
+    border-color: var(--rv-violet);
+}
+.btn-dark:hover { background-color: #6d28d9; border-color: #6d28d9; box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4); }
+
+.btn-outline-secondary { color: var(--rv-muted); border-color: var(--rv-border); }
+.btn-outline-secondary:hover { background-color: var(--rv-surface-2); color: var(--rv-text); }
+
+.text-danger { color: var(--rv-pink) !important; }
+.text-primary { color: var(--rv-cyan) !important; }
+
+/* ---------- Formulaires (recherche, filtre, etc.) ---------- */
+.form-control, .form-select, .input-group-text {
+    background-color: var(--rv-surface-2) !important;
+    border-color: var(--rv-border) !important;
+    color: var(--rv-text) !important;
+}
+.form-control::placeholder { color: var(--rv-muted); }
+.form-control:focus, .form-select:focus {
+    border-color: var(--rv-cyan) !important;
+    box-shadow: 0 0 0 0.2rem rgba(8, 145, 178, 0.2) !important;
+}
+.form-select option { background-color: var(--rv-surface); color: var(--rv-text); }
+
+/* Barre recherche + filtre */
+.search-bar {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--rv-border);
+    box-shadow: 0 6px 25px rgba(124, 58, 237, 0.12);
+}
+.search-bar .form-control,
+.search-bar .form-select,
+.search-bar .input-group-text { border: none !important; }
+.search-bar .filter-select {
+    flex: 0 0 290px;
+    border-left: 1px solid var(--rv-border) !important;
+}
+
+/* ---------- Tableaux (admin) ---------- */
+.table { --bs-table-bg: transparent; --bs-table-color: var(--rv-text); --bs-table-hover-bg: var(--rv-surface-2); --bs-table-hover-color: var(--rv-title); }
+.nav-tabs { border-color: var(--rv-border); }
+.nav-tabs .nav-link.active { background-color: var(--rv-surface); border-color: var(--rv-border) var(--rv-border) var(--rv-surface); color: var(--rv-cyan) !important; }
+
+/* ---------- Divers ---------- */
+.like-btn { transition: transform 0.2s ease; }
+.like-btn:hover { transform: scale(1.15); }
+
+.critique-content { line-height: 1.8; color: var(--rv-text) !important; }
+
+.alert { border-radius: 12px; }
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--rv-bg); }
+::-webkit-scrollbar-thumb { background: linear-gradient(var(--rv-violet), var(--rv-cyan)); border-radius: 10px; }
+
+/* Liens du menu en couleur foncée (thème clair) */
+.navbar .nav-link { color: var(--rv-text) !important; }
