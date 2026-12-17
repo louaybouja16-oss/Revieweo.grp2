@@ -114,7 +114,7 @@
 </div>
 
 <script>
-// Logique "Tout sélectionner"
+
 document.getElementById('selectAll')?.addEventListener('click', function() {
     const checkboxes = document.querySelectorAll('.select-item');
     checkboxes.forEach(cb => cb.checked = this.checked);

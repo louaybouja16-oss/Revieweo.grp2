@@ -6,7 +6,6 @@
         <?php if (!empty($error)): ?>
             <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
         <?php endif; ?>
-
         <form action="index.php?page=update-critique" method="POST">
             <input type="hidden" name="id" value="<?= $critique['id'] ?>">
 

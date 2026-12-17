@@ -8,7 +8,6 @@
                 <?php if (!empty($error)): ?>
                     <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
                 <?php endif; ?>
-
                 <form action="index.php?page=add-critique" method="POST">
                     
                     <div class="mb-3">

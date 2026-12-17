@@ -1,6 +1,5 @@
 <?php
 namespace Src\Models;
-
 use Exception;
 use PDO;
 
@@ -23,9 +22,7 @@ class Critique {
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    // $search = texte à chercher dans le titre, $categorie = id de la catégorie (ou null = toutes)
     public function findAll($search = null, $categorie = null) {
-        // Jointure pour le pseudo + Sous-requête pour compter les likes de chaque critique
         $sql = "SELECT c.*, u.pseudo, cat.nom AS nom_categorie,
             (SELECT COUNT(*) FROM like_critique l WHERE l.id_critique = c.id) as total_likes
             FROM critique c
@@ -33,7 +30,6 @@ class Critique {
             LEFT JOIN critique_categorie cc ON c.id = cc.id_critique
             LEFT JOIN Categorie cat ON cc.id_categorie = cat.id";
 
-        // On construit le WHERE selon les filtres utilisés
         $conditions = [];
         $params = [];
 
@@ -62,20 +58,13 @@ class Critique {
         return $this->pdo->prepare($sql)->execute([$id]);
     }
 
-    // public function update($id, $titre, $contenu, $note) {
-    //     $sql = "UPDATE critique SET titre = ?, contenu = ?, note = ? WHERE id = ?";
-    //     $stmt = $this->pdo->prepare($sql);
-    //     return $stmt->execute([$titre, $contenu, $note, $id]);
-    // }
     public function update($id, $titre, $contenu, $note, $id_categorie) {
     try {
         $this->pdo->beginTransaction();
 
-        // Mise à jour de la table principale
         $sql = "UPDATE critique SET titre = ?, contenu = ?, note = ? WHERE id = ?";
         $this->pdo->prepare($sql)->execute([$titre, $contenu, $note, $id]);
 
-        // Mise à jour de la table de liaison : on remplace l'ancienne par la nouvelle
         $sqlDelete = "DELETE FROM critique_categorie WHERE id_critique = ?";
         $this->pdo->prepare($sqlDelete)->execute([$id]);
 

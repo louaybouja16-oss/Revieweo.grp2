@@ -1,6 +1,5 @@
 <?php
 namespace Src\Controllers;
-
 require_once __DIR__ . '/../Models/Critique.php';
 require_once __DIR__ . '/../Models/Categorie.php';
 
@@ -16,7 +15,6 @@ class CritiqueController {
         $this->critiqueModel = new Critique($db);
     }
 
-    // Redirige vers la connexion si personne n'est connecté
     private function requireLogin() {
         if (!isset($_SESSION['user_id'])) {
             header("Location: index.php?page=login");
@@ -24,13 +22,11 @@ class CritiqueController {
         }
     }
 
-    // Vrai si l'utilisateur connecté est l'auteur de la critique ou un admin
     private function canManage($critique) {
         return isset($_SESSION['user_id'])
             && ($_SESSION['user_id'] == $critique['id_user'] || $_SESSION['role'] == 2);
     }
 
-    // Vérifie les données du formulaire, renvoie un message d'erreur ou null
     private function validate($titre, $contenu, $note, $categorie) {
         if ($titre === '' || $contenu === '' || $categorie <= 0) {
             return "Tous les champs sont obligatoires.";
@@ -58,7 +54,6 @@ class CritiqueController {
         $categorieActive = (int)($_GET['categorie'] ?? 0);
         $critiques = $this->critiqueModel->findAll($search ?: null, $categorieActive ?: null);
 
-        // Liste des catégories pour la barre de filtre
         $catModel = new Categorie($this->db);
         $categories = $catModel->getAll();
 
@@ -119,13 +114,11 @@ class CritiqueController {
         $title = "Modifier : " . $critique['titre'];
 
         ob_start();
-        // $critique, $categories et $error sont disponibles dans edit_form.php
         require_once __DIR__ . '/../../template/critique/edit_form.php';
         $content = ob_get_clean();
 
         require_once __DIR__ . '/../../template/layout/layout.php';
     }
-
     public function update() {
         $this->requireLogin();
 
@@ -140,7 +133,6 @@ class CritiqueController {
             if ($critique && $this->canManage($critique)) {
                 $error = $this->validate($titre, $contenu, $note, $categorie);
                 if ($error !== null) {
-                    // On réaffiche le formulaire avec le message d'erreur
                     $this->edit($id, $error);
                     return;
                 }

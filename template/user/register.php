@@ -5,7 +5,6 @@
                 <h3 class="mb-0">Créer un compte</h3>
             </div>
             <div class="card-body">
-                
                 <?php if (!empty($error)): ?>
                     <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
                 <?php endif; ?>

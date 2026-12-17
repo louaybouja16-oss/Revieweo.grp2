@@ -1,7 +1,6 @@
 <?php if (!isset($_GET['ajax'])): ?>
     <div class="row mb-5">
         <div class="col-lg-9 mx-auto">
-            <!-- Barre de recherche + filtre par catégorie -->
             <div class="input-group input-group-lg search-bar">
                 <span class="input-group-text"><i class="fa-solid fa-magnifying-glass text-warning"></i></span>
                 <input type="text" id="liveSearch" class="form-control shadow-none" placeholder="Rechercher une œuvre..."
@@ -110,7 +109,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     const categoryFilter = document.getElementById('categoryFilter');
 
-    // Recharge la grille en AJAX avec le texte cherché ET la catégorie choisie
     function refreshResults() {
         const search = liveSearch ? liveSearch.value : '';
         const categorie = categoryFilter ? categoryFilter.value : '';

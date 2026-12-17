@@ -1,6 +1,5 @@
 <?php
 namespace Src\Models;
-
 class Categorie {
     private $db;
 

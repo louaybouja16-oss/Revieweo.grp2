@@ -1,10 +1,8 @@
 <?php
-// On initialise les variables de Like
 $likeModel = new \Src\Models\Like($this->db);
 $totalLikes = $likeModel->countByCritique($critique['id']);
 $alreadyLiked = false;
 
-// Si l'utilisateur est connecté, on vérifie s'il a déjà liké cette critique
 if (isset($_SESSION['user_id'])) {
     $alreadyLiked = $likeModel->isLikedByUser($_SESSION['user_id'], $critique['id']);
 }
@@ -57,7 +55,6 @@ if (isset($_SESSION['user_id'])) {
 </div>
 
 <style>
-/* Petite animation pour le bouton like */
 .like-btn { transition: all 0.2s ease-in-out; }
 .like-btn:hover { transform: scale(1.05); }
 .transition { transition: 0.3s; }
@@ -74,7 +71,6 @@ document.addEventListener('DOMContentLoaded', function() {
             const countSpan = this.querySelector('.count-display');
             const btn = this;
 
-            // Appel AJAX au LikeController
             fetch('index.php?page=like', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -86,10 +82,8 @@ document.addEventListener('DOMContentLoaded', function() {
             })
             .then(data => {
                 if (data.status === 'success') {
-                    // 1. Mise à jour du texte du compteur
                     countSpan.textContent = data.new_count;
 
-                    // 2. Bascule visuelle (Rempli vs Vide)
                     if (data.is_liked) {
                         btn.classList.replace('btn-outline-danger', 'btn-danger');
                         icon.classList.replace('fa-regular', 'fa-solid');
@@ -98,7 +92,6 @@ document.addEventListener('DOMContentLoaded', function() {
                         icon.classList.replace('fa-solid', 'fa-regular');
                     }
                 } else if (data.message === 'Not logged in') {
-                    // Redirection si l'utilisateur essaie de liker sans être connecté
                     window.location.href = 'index.php?page=login';
                 }
             })

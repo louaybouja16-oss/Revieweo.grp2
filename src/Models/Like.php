@@ -1,6 +1,5 @@
 <?php
 namespace Src\Models;
-
 class Like {
     private $pdo;
 

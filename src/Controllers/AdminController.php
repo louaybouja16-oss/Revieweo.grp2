@@ -1,6 +1,5 @@
 <?php
 namespace Src\Controllers;
-
 require_once __DIR__ . '/../Models/User.php';
 require_once __DIR__ . '/../Models/Critique.php';
 

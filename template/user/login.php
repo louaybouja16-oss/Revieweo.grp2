@@ -5,7 +5,6 @@
                 <h3 class="mb-0">Connexion</h3>
             </div>
             <div class="card-body">
-                
                 <?php if (!empty($success)): ?>
                     <div class="alert alert-success">
                         <?= htmlspecialchars($success) ?>
