@@ -2,7 +2,7 @@
 CREATE DATABASE IF NOT EXISTS revieweo DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE revieweo;
 
--- Supprimer les anciennes tables (pour pouvoir réimporter le fichier)
+-- Supprimer les anciennes tables 
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS like_critique;
 DROP TABLE IF EXISTS critique_categorie;
@@ -51,7 +51,7 @@ CREATE TABLE IF NOT EXISTS critique (
     INDEX idx_is_deleted (is_deleted)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Table critique_categorie (relation Many-to-Many)
+-- Table critique_categorie 
 CREATE TABLE IF NOT EXISTS critique_categorie (
     id_critique INT NOT NULL,
     id_categorie INT NOT NULL,
@@ -61,7 +61,7 @@ CREATE TABLE IF NOT EXISTS critique_categorie (
     INDEX idx_id_categorie (id_categorie)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Table Like (relation Many-to-Many avec unique constraint)
+-- Table Like 
 CREATE TABLE IF NOT EXISTS like_critique (
     id_user INT NOT NULL,
     id_critique INT NOT NULL,
@@ -71,17 +71,6 @@ CREATE TABLE IF NOT EXISTS like_critique (
     FOREIGN KEY (id_critique) REFERENCES critique(id) ON DELETE CASCADE,
     INDEX idx_id_critique (id_critique)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- =====================================================
--- Données de départ
--- Les utilisateurs sont créés depuis le site (page Inscription).
--- Seul le compte "GameCritic" est créé ici : c'est l'auteur
--- des critiques de départ (une critique doit avoir un auteur).
--- =====================================================
-
--- Auteur des critiques de départ
-INSERT INTO user (id, pseudo, email, password, role) VALUES
-(1, 'GameCritic', 'gamecritic@revieweo.test', '$2y$12$bBoXYe.CnzJqG5VImZYTx.RsRxvqIz9FUCI/u9TifVMyflTLMJDfi', 1);
 
 -- Catégories
 INSERT INTO categorie (id, nom) VALUES
@@ -100,7 +89,7 @@ INSERT INTO categorie (id, nom) VALUES
 (13, 'Visual Novel'),
 (14, 'Battle Royale');
 
--- Critiques de départ (jeux vidéo)
+-- Critiques de départ 
 INSERT INTO critique (id, titre, contenu, note, id_user) VALUES
 (1, 'The Legend of Zelda: Breath of the Wild', 'Un monde ouvert d\'une liberté rare : chaque montagne se grimpe, chaque problème a plusieurs solutions. La physique et la chimie du jeu donnent envie d\'expérimenter sans arrêt.', 10, 1),
 (2, 'God of War (2018)', 'Kratos change de ton et devient un père maladroit. Le plan-séquence unique, les combats à la hache Léviathan et la mythologie nordique en font une aventure marquante.', 9, 1),
