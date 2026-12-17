@@ -1,5 +1,4 @@
 # Revieweo
-
 Site de critiques de jeux vidéo en PHP (architecture MVC, sans framework).
 
 Projet de groupe – BTC 1ère année, IPSSI :
